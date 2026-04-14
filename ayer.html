@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Aye 💗</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap');
+
+        body {
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- PRIMERA HOJA --- */
+        .contenedor-portada {
+            width: 90%;
+            max-width: 450px;
+            height: 750px;
+            margin-bottom: 50px;
+            position: relative;
+            border: 1px solid #333;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+        .portada-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* --- SEGUNDA HOJA --- */
+        .hoja {
+            width: 95%;
+            max-width: 850px;
+            border: 2px solid #fff;
+            background-color: #000;
+            padding: 60px 40px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .titulo-seccion { font-family: 'Playfair Display', serif; font-size: 3em; margin-bottom: 50px; }
+
+        .fila {
+            display: flex;
+            align-items: center;
+            margin-bottom: 100px; /* Más espacio para los globos */
+            gap: 30px;
+            min-height: 250px;
+            position: relative;
+        }
+
+        .fila:nth-child(even) { flex-direction: row-reverse; }
+        .texto { flex: 1.2; font-size: 1.05em; line-height: 1.7; text-align: justify; }
+
+        /* Contenedor de Imagen Interactiva */
+        .contenedor-img {
+            flex: 0.8;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .imagen-detalle {
+            width: 100%;
+            height: 250px;
+            border: 1px solid #fff;
+            object-fit: cover;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 2s ease-in, transform 0.3s;
+        }
+        .imagen-detalle.visible { opacity: 1; }
+
+        /* GLOBO DE TEXTO CORREGIDO */
+        .globo {
+            position: absolute;
+            bottom: 115%; /* Un poco más arriba de la foto */
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: white;
+            color: black;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            width: 240px; /* Ancho suficiente para las frases */
+            text-align: center;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(255,255,255,0.4);
+            pointer-events: none; /* Evita que el globo estorbe al click */
+        }
+
+        .globo::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -10px;
+            border-width: 10px;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+        }
+
+        .globo.activo { transform: translateX(-50%) scale(1); }
+
+        /* Corazones Blancos */
+        .corazon {
+            position: absolute;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            animation: flotar 1.5s ease-out forwards;
+            z-index: 110;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120px) scale(1.8); opacity: 0; }
+        }
+
+        .final { text-align: center; margin-top: 50px; }
+        .luna-btn { width: 100px; cursor: pointer; filter: drop-shadow(0 0 10px #fff); transition: 0.3s; }
+
+        @media (max-width: 768px) {
+            .fila, .fila:nth-child(even) { flex-direction: column; }
+            .hoja { padding: 30px 20px; }
+            .globo { width: 200px; font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-portada">
+        <img src="1.jpg" class="portada-img">
+    </div>
+
+    <div class="hoja">
+        <h1 class="titulo-seccion">Para ti</h1>
+
+        <div class="fila" data-animar>
+            <div class="texto" data-content="Hola amor, han pasado 6 meses desde que nos hicimos novios y 7 desde que te conocí en este momento estamos igualmente en la distancia de tiempo de la noche que nos hicimos novios y cumplír un año."></div>
+            <div class="contenedor-img" onclick="interactuar(this)">
+                <div class="globo">Te amo demasiado Aye</div>
+                <img src="2.jpg" class="imagen-detalle">
+            </div>
+        </div>
+
+        <div class="fila" data-animar>
+            <div class="texto" data-content="En estos 6 meses tuvimos altas y bajas, pero a pesar de todo nos escogimos sin importar nada y eso espero que signifique tanto para ti como para mí. Ha pasado 7 meses que conocí a la chica de la cual me enamoré y mucho, tiempo en el cuál he aprendido a como hacerte sentir especial o por lo menos intentarlo."></div>
+            <div class="contenedor-img" onclick="interactuar(this)">
+                <div class="globo">Cuentas conmigo para lo que sea, ya sea para llorar, reír quejarte, estaré para ti</div>
+                <img src="3.jpg" class="imagen-detalle">
+            </div>
+        </div>
+
+        <div class="fila" data-animar>
+            <div class="texto" data-content="Eres una persona increíble que ha estado para mí en todos los momentos donde no podía solo, me viste realmente y viste cosas que esperaba que nadie vea, y eso un que sea mínimo es una viva representación de lo mucho que te amo."></div>
+            <div class="contenedor-img" onclick="interactuar(this)">
+                <div class="globo">Eres una mujer que vale oro</div>
+                <img src="4.jpg" class="imagen-detalle">
+            </div>
+        </div>
+
+        <div class="fila" data-animar>
+            <div class="texto" data-content="Eres la niña de mis ojos, la mujer en la que pienso todas las mañanas, la persona por la cual me dejo eliminar en mis juegos solo para responderte, eres la persona que me enseñó que yo tambien puedo ser amado, eres básicamente y en cortas palabras mi todo."></div>
+            <div class="contenedor-img" onclick="interactuar(this)">
+                <div class="globo">Tus ojos son esas estrellas que iluminan la noche</div>
+                <img src="5.jpg" class="imagen-detalle">
+            </div>
+        </div>
+
+        <div class="fila" data-animar>
+            <div class="texto" data-content="Te amo no sé cuántas veces he dicho ésto pero te amo y mucho, sabes quiero hacerte feliz o bueno intentarlo me faltan muchas cosas por aprender, pero quiero aprenderlas contigo y sólo contigo, aprendí y aprenderé muchas cosas más de las que sé, sobre ti, sobre el amor, y sobre todo como tener una relación envidiable para los demás."></div>
+            <div class="contenedor-img" onclick="interactuar(this)">
+                <div class="globo">Te dedicó mis dos canciones favoritas "Por ti/3 am" y "A mi/Rels B"</div>
+                <img src="6.jpg" class="imagen-detalle">
+            </div>
+        </div>
+
+        <div class="fila" data-animar>
+            <div class="texto" data-content="Cuando te vi por primera vez nunca pensé que me enamoraría tanto de ti, eres la persona que me acelera el corazón cada vez que te veo, eres la mujer más hermosa que he visto y me alegra demasiado que me hallas visto el primer día de clases, aunque sigo sin saber porque te enamoraste de mi, no se que me viste pero solo que sea que hallas visto en mi, gracias te amo."></div>
+            <div class="contenedor-img" onclick="interactuar(this)">
+                <div class="globo">Quiero que seamos como Patrick Jane y Teresa Lisbon en el "Mentalista"</div>
+                <img src="7.jpg" class="imagen-detalle">
+            </div>
+        </div>
+
+        <div class="fila" data-animar>
+            <div class="texto" data-content="Contigo he hecho cosas que nunca pensé que harías con nadie y peor a tan temprana edad, para empezar pensé que nunca iba a conseguir novia y esto desde pequeño, pero mírame ahora con una hermosa novia que me ama y yo la amo todavía más."></div>
+            <div class="contenedor-img" onclick="interactuar(this)">
+                <div class="globo">Sería capaz de robar la reserva nacional de oro por recuperarte como Tokio por Río como en la "Casa de papel"</div>
+                <img src="8.jpg" class="imagen-detalle">
+            </div>
+        </div>
+
+        <div class="fila" data-animar>
+            <div class="texto" data-content="Y ya para terminar Mi Aye te amo mucho por si no te habías dado cuenta, te amo mucho y espero que sigamos mucho más que solo 6 meses, y espero que tu lleves a mis hijos y tener una casita juntos."></div>
+            <div class="contenedor-img" onclick="interactuar(this)">
+                <div class="globo">Como dicen en "You", "Yo te lobo" mucho mi Aye, te amo.</div>
+                <img src="9.jpg" class="imagen-detalle">
+            </div>
+        </div>
+
+        <div class="final">
+            <p style="font-style: italic; color: #bbb;">Con mucho amor, tu novio 💗</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/180/180700.png" class="luna-btn" onclick="document.getElementById('audioAye').play()">
+        </div>
+    </div>
+
+    <audio id="audioAye"><source src="Aye.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        function interactuar(contenedor) {
+            // Cerrar otros globos abiertos primero
+            document.querySelectorAll('.globo').forEach(g => {
+                if(g !== contenedor.querySelector('.globo')) g.classList.remove('activo');
+            });
+
+            const globo = contenedor.querySelector('.globo');
+            globo.classList.toggle('activo');
+            
+            // Crear corazones blancos 🤍
+            for(let i=0; i<6; i++) {
+                const corazon = document.createElement('div');
+                corazon.innerHTML = '🤍';
+                corazon.className = 'corazon';
+                corazon.style.left = (Math.random() * 60 + 20) + '%';
+                corazon.style.top = '40%';
+                contenedor.appendChild(corazon);
+                setTimeout(() => corazon.remove(), 1500);
+            }
+        }
+
+        function escribir(el, txt) {
+            let i = 0;
+            function type() {
+                if (i < txt.length) { el.innerHTML += txt.charAt(i); i++; setTimeout(type, 35); }
+            }
+            type();
+        }
+
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if(e.isIntersecting) {
+                    const t = e.target.querySelector('.texto');
+                    const img = e.target.querySelector('.imagen-detalle');
+                    const content = t.getAttribute('data-content');
+                    img.classList.add('visible');
+                    escribir(t, content);
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-animar]').forEach(f => obs.observe(f));
+    </script>
+</body>
+</html>
